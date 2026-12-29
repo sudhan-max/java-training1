@@ -3,7 +3,7 @@ public class amount {
         int totalAmount =5000;
         int quantity = 0;
         try {
-            System.out.println("oder process started");
+            System.out.println("order process started");
             try {
                 int priceperitem = totalAmount/quantity;
                 System.out.println("price for item"+ priceperitem);
@@ -17,6 +17,7 @@ public class amount {
             System.out.println("error : unable to process the order");
         }
         System.out.println("Application completed");
-    }}
     
-
+    }
+    
+}
