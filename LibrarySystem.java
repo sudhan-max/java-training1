@@ -11,11 +11,9 @@ public class LibrarySystem {
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
-
         int availableBooks = 30;
 
-        try {
+        try (Scanner sc = new Scanner(System.in)) {
             System.out.print("Enter number of books required: ");
             int required = sc.nextInt();
 
@@ -34,16 +32,11 @@ public class LibrarySystem {
             System.out.println("Books borrowed successfully!");
             System.out.println("Remaining books: " + availableBooks);
 
-        } catch (BooksNotAvailableException e) {
-            System.out.println(e.getMessage());
-
-        } catch (IllegalArgumentException e) {
+        } catch (BooksNotAvailableException | IllegalArgumentException e) {
             System.out.println(e.getMessage());
 
         } catch (Exception e) {
             System.out.println("Invalid input! Enter a number.");
         }
-
-        sc.close();
     }
 }
